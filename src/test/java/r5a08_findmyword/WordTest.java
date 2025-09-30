@@ -19,4 +19,18 @@ public class WordTest {
         Assertions.assertEquals(actual,expected);
 
     }
+
+    @Test
+    public void should_check_one_correct_letter(){
+        // Arrange
+        Word word = new Word ("E");
+
+        // Act
+        Score currentScore = word.guess("E");
+        Letter actual = currentScore.letter(0);
+        Letter expected = Letter.CORRECT;
+
+        // Assert
+        Assertions.assertEquals(actual,expected);
+    }
 }
