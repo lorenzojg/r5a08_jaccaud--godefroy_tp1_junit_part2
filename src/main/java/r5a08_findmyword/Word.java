@@ -1,10 +1,17 @@
 package r5a08_findmyword;
 
 public class Word {
-    public Word(String e) {
+    private String word;
+
+    public Word(String correctWord) {
+        this.word = correctWord;
     }
 
-    public Score guess(String b) {
-        return new Score(0);
+    public Score guess(String attempt) {
+        Score score = new Score(word);
+
+        score.assess(attempt);
+
+        return score;
     }
 }

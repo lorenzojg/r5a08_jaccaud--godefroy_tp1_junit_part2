@@ -4,33 +4,40 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class WordTest {
-
     @Test
     public void should_check_one_incorrect_letter(){
         // Arrange
-        Word word = new Word("E"); // Le mot à deviner fait une lettre
+        Word word = new Word("E"); // Le mot a déviner fait une lettre
 
         // Act
-        Score currentScore = word.guess("B"); // tentative du joueur
-        Letter actual = currentScore.letter(0);
+        Score score = word.guess("B");
+        assertFirstLetterIsIncorrect(score);
+    }
+
+    private void assertFirstLetterIsIncorrect(Score score) {
+        Letter actual = score.letter(0);
         Letter expected = Letter.INCORRECT;
 
         // Assert
-        Assertions.assertEquals(actual,expected);
-
+        Assertions.assertEquals(actual, expected);
     }
 
     @Test
     public void should_check_one_correct_letter(){
         // Arrange
-        Word word = new Word ("E");
+        Word word = new Word("E"); // Le mot a déviner fait une lettre
 
         // Act
-        Score currentScore = word.guess("E");
-        Letter actual = currentScore.letter(0);
+
+        Score score = word.guess("E");
+        assertFirstLetterIsCorrect(score);
+    }
+
+    private void assertFirstLetterIsCorrect(Score score) {
+        Letter actual = score.letter(0);
         Letter expected = Letter.CORRECT;
 
         // Assert
-        Assertions.assertEquals(actual,expected);
+        Assertions.assertEquals(actual, expected);
     }
 }
